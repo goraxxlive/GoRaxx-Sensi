@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GORAXX LIVE</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body id="top">
+  <!-- Top Navigation Bar (Only 3 Options) -->
+  <header class="top-navbar">
+    <div class="brand-left">
+      <img src="logo.png" alt="GORAXX LIVE Logo" class="nav-logo" />
+      <span class="brand-name">GORAXX LIVE</span>
+    </div>
+    <nav class="nav-links" aria-label="Main Navigation">
+      <a href="#home" class="nav-item active">Home</a>
+      <a href="#tools" class="nav-item">Tools</a>
+      <a href="#social-media" class="nav-item">Social Media</a>
+    </nav>
+  </header>
+
+  <div class="page-wrapper">
+    <!-- HOME SECTION (Strictly in English) -->
+    <section id="home" class="section-block home-section">
+      <div class="hero-card">
+        <div class="logo-ring">
+          <img src="logo.png" alt="GORAXX LIVE Logo" class="hero-logo" />
+        </div>
+        <h1 class="hero-title">GORAXX LIVE</h1>
+        <p class="welcome-badge">Welcome to All Friends!</p>
+        <p class="intro-text">
+          Welcome to the official <strong>GORAXX LIVE</strong> gaming hub. Here you will find
+          custom headshot sensitivity setups, clean device-based tuning tools, and direct
+          links to our official gaming community. Gear up, practice smart, and enjoy the game
+          with friends across every match.
+        </p>
+        <div class="hero-actions">
+          <a href="#tools" class="btn-primary">Go to Sensitivity Tool</a>
+          <a href="#social-media" class="btn-secondary">Social Media</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOLS SECTION -->
+    <section id="tools" class="section-block tools-section">
+      <div class="section-header">
+        <h2>Sensitivity</h2>
+        <p>Configure your game, device, and DPI details to generate tailored sensitivity values.</p>
+      </div>
+
+      <div class="tool-card">
+        <form id="sensi-form" class="form-grid">
+          <div class="field-group">
+            <label for="game">Select Game</label>
+            <select id="game" name="game">
+              <option value="Free Fire Max">Free Fire Max</option>
+              <option value="Free Fire India">Free Fire India</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="platform">Platform</label>
+            <select id="platform" name="platform">
+              <option value="Android">Android</option>
+              <option value="iPhone">iPhone</option>
+            </select>
+          </div>
+
+          <div class="field-group full-width">
+            <label for="device-name">Device Name</label>
+            <input
+              type="text"
+              id="device-name"
+              name="deviceName"
+              placeholder="Type your device name (e.g. iQOO Neo 9 Pro, iPhone 15)"
+              required
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="ram">Device RAM</label>
+            <select id="ram" name="ram">
+              <option value="4 GB">4 GB</option>
+              <option value="6 GB">6 GB</option>
+              <option value="8 GB" selected>8 GB</option>
+              <option value="12 GB">12 GB</option>
+              <option value="16 GB+">16 GB+</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="storage">Device Storage</label>
+            <select id="storage" name="storage">
+              <option value="64 GB">64 GB</option>
+              <option value="128 GB" selected>128 GB</option>
+              <option value="256 GB">256 GB</option>
+              <option value="512 GB+">512 GB+</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="pointer-speed">Device Pointer Speed</label>
+            <select id="pointer-speed" name="pointerSpeed">
+              <option value="Slow">Slow</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="Fast">Fast</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="current-dpi">Current DPI</label>
+            <input
+              type="number"
+              id="current-dpi"
+              name="currentDpi"
+              placeholder="Type current DPI (e.g. 411)"
+              min="100"
+              max="1500"
+              required
+            />
+          </div>
+
+          <div class="field-group full-width">
+            <button type="submit" id="generate-btn" class="btn-primary">
+              Generate Sensitivity
+            </button>
+          </div>
+        </form>
+
+        <!-- Output Box -->
+        <div id="result-panel" class="result-panel" hidden>
+          <div class="result-top">
+            <h3>Generated Sensitivity Setup</h3>
+            <span id="result-meta" class="result-meta"></span>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box"><span>General</span><strong id="out-general">--</strong></div>
+            <div class="stat-box"><span>Red Dot</span><strong id="out-reddot">--</strong></div>
+            <div class="stat-box"><span>2x Scope</span><strong id="out-2x">--</strong></div>
+            <div class="stat-box"><span>4x Scope</span><strong id="out-4x">--</strong></div>
+            <div class="stat-box"><span>Sniper Scope</span><strong id="out-sniper">--</strong></div>
+            <div class="stat-box"><span>Free Look</span><strong id="out-freelook">--</strong></div>
+          </div>
+
+          <div class="extra-row">
+            <div><strong>Fire Button:</strong> <span id="out-firebtn">--</span></div>
+            <div><strong>Recommended DPI:</strong> <span id="out-rec-dpi">--</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOCIAL MEDIA SECTION -->
+    <section id="social-media" class="section-block social-section">
+      <div class="section-header">
+        <h2>Social Media</h2>
+        <p>Connect with GORAXX LIVE on Instagram and YouTube.</p>
+      </div>
+
+      <div class="social-cards-grid">
+        <a
+          href="https://www.instagram.com/goraxx.live?fqnt=YWZub3ptNW00eXJy&utm_source=qr"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-link-box"
+        >
+          <span class="social-tag">Instagram</span>
+          <h3>@goraxx.live</h3>
+          <p>Follow on Instagram for reels, clips, and updates.</p>
+          <span class="box-url">https://www.instagram.com/goraxx.live</span>
+        </a>
+
+        <a
+          href="https://youtube.com/@goraxx_live?si=gXYGakin2tGiWJHw"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-link-box"
+        >
+          <span class="social-tag">YouTube</span>
+          <h3>@goraxx_live</h3>
+          <p>Subscribe on YouTube for gameplay, live sessions, and tips.</p>
+          <span class="box-url">https://youtube.com/@goraxx_live</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>GORAXX LIVE</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
